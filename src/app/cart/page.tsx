@@ -6,7 +6,7 @@ import { cn } from 'cn';
 import { CartLineActions } from '@/components/cart/cart-line-actions';
 import { buttonVariants } from '@/components/ui/button';
 import { getCartItems } from '@/lib/cart';
-import { formatPrice } from '@/lib/format';
+import { formatPrice, formatSize } from '@/lib/format';
 import { checkout } from '@/app/cart/actions';
 import { CheckoutButton } from '@/components/cart/checkout-button';
 
@@ -83,9 +83,9 @@ async function CartContents() {
                     {variant.product.name}
                   </Link>
                 </h2>
-                <p className="text-sm capitalize">
-                  {variant.size.toLowerCase()} · {variant.stems} stems
-                </p>
+                <p className="text-sm">
+                  {formatSize(variant.size)} · {variant.stems} stems
+                </p>   
                 <p className="mt-1">{formatPrice(variant.priceCents)}</p>
               </div>
 
