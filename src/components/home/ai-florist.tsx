@@ -7,7 +7,7 @@ export function AiFlorist() {
       aria-labelledby="florist-title"
       className="bg-olive scroll-mt-6 text-white [--ring:var(--color-cream)]"
     >
-      <div className="mx-auto max-w-3xl px-6 py-20 text-center">
+      <div className="mx-auto max-w-5xl px-6 py-20 text-center">
         <p className="text-sm font-medium tracking-[0.3em] uppercase">
           AI florist
         </p>
