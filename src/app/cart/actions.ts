@@ -43,3 +43,27 @@ export async function addToCart(
     message: `${variant.product.name} added to cart. ${count} ${count === 1 ? 'item' : 'items'} in cart.`,
   };
 }
+export async function updateCartItem(variantId: string, quantity: number) {
+  if (
+    typeof variantId !== 'string' ||
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    quantity > MAX_QUANTITY
+  ) {
+    return;
+  }
+
+  const cart = await getCart();
+  await saveCart(
+    cart.map((line) =>
+      line.variantId === variantId ? { ...line, quantity } : line,
+    ),
+  );
+}
+
+export async function removeFromCart(variantId: string) {
+  if (typeof variantId !== 'string') return;
+
+  const cart = await getCart();
+  await saveCart(cart.filter((line) => line.variantId !== variantId));
+}
