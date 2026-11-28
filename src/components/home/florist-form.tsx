@@ -71,7 +71,11 @@ export function FloristForm() {
       ) : (
         state.status !== 'idle' && (
           <div className="mt-14">
-            <p ref={resultsRef} tabIndex={-1} className="text-lg">
+            <p
+              ref={resultsRef}
+              tabIndex={-1}
+              className="font-heading text-2xl md:text-3xl"
+            >
               {state.status === 'error'
                 ? state.message
                 : state.picks.length > 0
