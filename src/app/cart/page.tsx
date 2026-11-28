@@ -7,6 +7,8 @@ import { CartLineActions } from '@/components/cart/cart-line-actions';
 import { buttonVariants } from '@/components/ui/button';
 import { getCartItems } from '@/lib/cart';
 import { formatPrice } from '@/lib/format';
+import { checkout } from '@/app/cart/actions';
+import { CheckoutButton } from '@/components/cart/checkout-button';
 
 export const metadata: Metadata = {
   title: 'Cart',
@@ -105,6 +107,9 @@ async function CartContents() {
           </span>
         </p>
         <p className="text-sm">Delivery is calculated at checkout.</p>
+        <form action={checkout}>
+          <CheckoutButton />
+        </form>
       </div>
     </>
   );
