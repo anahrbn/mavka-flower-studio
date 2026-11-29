@@ -73,6 +73,24 @@ export async function removeFromCart(variantId: string) {
   await saveCart(cart.filter((line) => line.variantId !== variantId));
 }
 
+function deliveryDateOptions() {
+  const timeZone = 'America/New_York';
+  const label = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
+  const value = new Intl.DateTimeFormat('en-CA', { timeZone });
+  const day = 24 * 60 * 60 * 1000;
+
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(Date.now() + (index + 1) * day);
+    // Stripe only accepts letters and digits in dropdown values.
+    return { label: label.format(date), value: value.format(date).replaceAll('-', '') };
+  });
+}
+
 export async function checkout() {
   const items = await getCartItems();
   if (items.length === 0) redirect('/cart');
@@ -94,6 +112,33 @@ export async function checkout() {
       },
     })),
     shipping_address_collection: { allowed_countries: ['US'] },
+        custom_fields: [
+      {
+        key: 'deliveryDate',
+        label: { type: 'custom', custom: 'Delivery date' },
+        type: 'dropdown',
+        dropdown: { options: deliveryDateOptions() },
+      },
+      {
+        key: 'deliveryTime',
+        label: { type: 'custom', custom: 'Delivery time' },
+        type: 'dropdown',
+        dropdown: {
+          options: [
+            { label: 'Morning, 9 am to 12 pm', value: 'morning' },
+            { label: 'Afternoon, 12 to 4 pm', value: 'afternoon' },
+            { label: 'Evening, 4 to 8 pm', value: 'evening' },
+          ],
+        },
+      },
+      {
+        key: 'cardMessage',
+        label: { type: 'custom', custom: 'Card message' },
+        type: 'text',
+        optional: true,
+        text: { maximum_length: 255 },
+      },
+    ],
     success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/cart`,
   });
