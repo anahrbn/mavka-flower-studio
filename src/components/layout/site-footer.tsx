@@ -51,9 +51,25 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <p className="border-olive mx-auto max-w-6xl border-t px-6 py-6 text-sm">
-        Demo store for a portfolio project. Payments run in test mode.
-      </p>
+      <div className="border-olive mx-auto flex max-w-6xl flex-wrap justify-between gap-x-10 gap-y-2 border-t px-6 py-6 text-sm">
+        <p>Demo store for a portfolio project. Payments run in test mode.</p>
+        <p>
+          Designed and built by{' '}
+          <a
+            href="https://www.linkedin.com/in/anastasiia-horban"
+            className="underline hover:no-underline"
+          >
+            Anastasiia Horban
+          </a>
+          <span aria-hidden="true"> · </span>
+          <a
+            href="https://github.com/anahrbn/mavka-flower-studio"
+            className="underline hover:no-underline"
+          >
+            Source code
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }
