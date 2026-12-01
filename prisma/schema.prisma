@@ -56,3 +56,10 @@ model ProductVariant {
 
   @@unique([productId, size])
 }
+
+// Fixed-window request counters. Keys hold a hashed IP, never the raw address.
+model RateLimit {
+  key         String   @id
+  count       Int
+  windowStart DateTime
+}

@@ -3,6 +3,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { formatPrice } from '@/lib/format';
 import { getProducts } from '@/lib/products';
+import { allowFloristRequest } from '@/lib/rate-limit';
 
 const MAX_REQUEST_LENGTH = 500;
 
@@ -31,6 +32,14 @@ export async function askFlorist(
     return {
       status: 'error',
       message: 'Please describe the occasion in a few words.',
+    };
+  }
+
+  if (!(await allowFloristRequest())) {
+    return {
+      status: 'error',
+      message:
+        'Our florist needs a short break. Please try again in a few minutes.',
     };
   }
 
