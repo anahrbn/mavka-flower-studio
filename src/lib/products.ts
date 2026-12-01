@@ -5,6 +5,7 @@ import type {
   ProductSort,
 } from '@/graphql/generated/resolvers-types';
 import { db } from '@/lib/db';
+import { normalizeQuery } from '@/lib/shop-params';
 
 const MAX_PAGE_SIZE = 48;
 
@@ -29,6 +30,15 @@ function buildWhere(filter?: ProductFilter | null) {
   if (filter?.palette) where.palette = filter.palette;
   if (filter?.maxPriceCents != null) {
     where.fromPriceCents = { lte: filter.maxPriceCents };
+  }
+
+  // GraphQL input skips parseShopParams, so the search text is normalized here too.
+  const query = normalizeQuery(filter?.query);
+  if (query) {
+    where.OR = [
+      { name: { contains: query, mode: 'insensitive' } },
+      { description: { contains: query, mode: 'insensitive' } },
+    ];
   }
 
   return where;

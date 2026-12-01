@@ -47,6 +47,7 @@ export const typeDefs = /* GraphQL */ `
     occasion: Occasion
     palette: Palette
     maxPriceCents: Int
+    query: String
   }
 
   enum ProductSort {

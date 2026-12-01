@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { ShopFilters } from '@/components/shop/shop-filters';
 import { ProductGrid } from '@/components/shop/product-grid';
@@ -46,6 +47,7 @@ async function ProductResults({ searchParams }: ShopPageProps) {
   return (
     <>
       <ShopFilters
+        query={filter.query}
         occasion={filter.occasion}
         palette={filter.palette}
         sort={sort}
@@ -56,10 +58,17 @@ async function ProductResults({ searchParams }: ShopPageProps) {
       </h2>
 
       {nodes.length === 0 ? (
-        <p className="mt-10">No bouquets match these filters.</p>
+        <p className="mt-10">
+          {filter.query
+            ? `No bouquets match “${filter.query}”.`
+            : 'No bouquets match these filters.'}{' '}
+          <Link href="/shop" className="underline hover:no-underline">
+            See all bouquets
+          </Link>
+        </p>
       ) : (
         <ProductGrid
-          key={`${filter.occasion}-${filter.palette}-${sort}`}
+          key={`${filter.query}-${filter.occasion}-${filter.palette}-${sort}`}
           initialProducts={nodes}
           initialPageInfo={pageInfo}
           filter={filter}

@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Occasion, Palette } from '@/generated/prisma/enums';
 import type { ProductSort } from '@/graphql/generated/resolvers-types';
+import { MAX_QUERY_LENGTH } from '@/lib/shop-params';
 
 const occasionLabels: Record<Occasion, string> = {
   BIRTHDAY: 'Birthday',
@@ -29,6 +30,7 @@ const sortLabels: Record<ProductSort, string> = {
 };
 
 type ShopFiltersProps = {
+  query?: string | null;
   occasion?: Occasion | null;
   palette?: Palette | null;
   sort: ProductSort;
@@ -67,13 +69,30 @@ function FilterSelect({
   );
 }
 
-export function ShopFilters({ occasion, palette, sort }: ShopFiltersProps) {
+export function ShopFilters({
+  query,
+  occasion,
+  palette,
+  sort,
+}: ShopFiltersProps) {
   return (
     <Form
       action="/shop"
       aria-label="Filter bouquets"
       className="mt-8 flex flex-wrap items-end gap-4"
     >
+      <label className="flex flex-col gap-1 text-sm">
+        Search
+        <input
+          type="search"
+          name="q"
+          defaultValue={query ?? ''}
+          maxLength={MAX_QUERY_LENGTH}
+          placeholder="Peonies, roses…"
+          className="border-input text-deep-olive placeholder:text-moss-gray h-11 w-full rounded-sm border bg-transparent px-3 focus-visible:outline-1 focus-visible:outline-offset-2"
+        />
+      </label>
+
       <FilterSelect
         name="occasion"
         label="Occasion"
