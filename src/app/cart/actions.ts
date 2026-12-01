@@ -87,7 +87,10 @@ function deliveryDateOptions() {
   return Array.from({ length: 7 }, (_, index) => {
     const date = new Date(Date.now() + (index + 1) * day);
     // Stripe only accepts letters and digits in dropdown values.
-    return { label: label.format(date), value: value.format(date).replaceAll('-', '') };
+    return {
+      label: label.format(date),
+      value: value.format(date).replaceAll('-', ''),
+    };
   });
 }
 
@@ -112,7 +115,7 @@ export async function checkout() {
       },
     })),
     shipping_address_collection: { allowed_countries: ['US'] },
-        custom_fields: [
+    custom_fields: [
       {
         key: 'deliveryDate',
         label: { type: 'custom', custom: 'Delivery date' },

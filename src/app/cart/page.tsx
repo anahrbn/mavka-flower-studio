@@ -85,7 +85,7 @@ async function CartContents() {
                 </h2>
                 <p className="text-sm">
                   {formatSize(variant.size)} · {variant.stems} stems
-                </p>   
+                </p>
                 <p className="mt-1">{formatPrice(variant.priceCents)}</p>
               </div>
 
