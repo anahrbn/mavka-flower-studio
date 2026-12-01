@@ -1,7 +1,9 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { Search, ShoppingCart } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import { getCartCount } from '@/lib/cart';
+import { MAX_QUERY_LENGTH } from '@/lib/shop-params';
+import { HeaderSearch } from './header-search';
 import { Logo } from './logo';
 
 const navLinks = [
@@ -45,7 +47,11 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Logo />
 
-        <nav aria-label="Main">
+        {/* On phones the nav gets its own row, so the logo and icons share the first one. */}
+        <nav
+          aria-label="Main"
+          className="order-last w-full md:order-none md:w-auto"
+        >
           <ul className="flex flex-wrap gap-x-7 gap-y-1">
             {navLinks.map(({ href, label }) => (
               <li key={href}>
@@ -60,14 +66,8 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex gap-1">
-          <button
-            type="button"
-            aria-label="Search"
-            className="text-deep-olive hover:text-olive flex size-11 items-center justify-center"
-          >
-            <Search aria-hidden="true" className="size-5" strokeWidth={1.6} />
-          </button>
+        <div className="flex items-center gap-1">
+          <HeaderSearch maxLength={MAX_QUERY_LENGTH} />
           <Suspense fallback={<CartLink />}>
             <CartLinkWithCount />
           </Suspense>
