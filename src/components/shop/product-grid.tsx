@@ -23,13 +23,6 @@ const MORE_PRODUCTS_QUERY = /* GraphQL */ `
         fromPriceCents
         imageUrl
         imageAlt
-      }
-      nodes {
-        slug
-        name
-        fromPriceCents
-        imageUrl
-        imageAlt
         variants {
           id
         }
