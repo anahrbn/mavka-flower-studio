@@ -104,7 +104,7 @@ Built to WCAG 2.2 AA from the start, and checked with VoiceOver and keyboard onl
 
 ## Getting started
 
-Requirements: Node.js 20+, a PostgreSQL database, a Stripe test account and an Anthropic API key.
+Requirements: Node.js 22+, a PostgreSQL database, a Stripe test account and an Anthropic API key.
 
 ```bash
 git clone https://github.com/anahrbn/mavka-flower-studio.git
