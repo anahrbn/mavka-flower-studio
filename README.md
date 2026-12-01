@@ -1,7 +1,8 @@
 # Mavka Flower Studio
 
-An accessible flower shop built with Next.js, GraphQL, Stripe and AI florist that helps you choose a bouquet.
+[![CI](https://github.com/anahrbn/mavka-flower-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/anahrbn/mavka-flower-studio/actions/workflows/ci.yml)
 
+An accessible flower shop built with Next.js, GraphQL, Stripe and an AI florist that helps you choose a bouquet.
 
 **Live demo:** https://mavka-flower-studio.vercel.app
 
@@ -9,8 +10,19 @@ An accessible flower shop built with Next.js, GraphQL, Stripe and AI florist tha
 
 ![Home page](docs/screenshots/home.jpg)
 
+## About this project
+
+I'm Anastasiia, and I designed and built Mavka on my own, from the first sketch to deployment. I wanted to show how I work on a real product: accessible by default, secure on the server, and fast in production.
+
+- **Accessible:** built to WCAG 2.2 AA and tested with VoiceOver and keyboard only. Lighthouse scores 100 for Accessibility, Best Practices and SEO on every page.
+- **AI that can't go off-script:** the AI florist returns structured data through a forced tool call, and every pick is checked against the database before it reaches the page.
+- **Production-minded:** Stripe Checkout, prices checked on the server, rate limiting, and tests and CI on every push.
+
+[LinkedIn](https://www.linkedin.com/in/anastasiia-horban)
+
 ## Features
 
+- Search by bouquet name and description, from the header or the shop page
 - Catalog with filters by occasion and palette, sorting, and "Show more" pagination
 - Product pages with size options, prerendered at build time
 - Cart stored in a cookie, with instant quantity updates
@@ -18,8 +30,8 @@ An accessible flower shop built with Next.js, GraphQL, Stripe and AI florist tha
 - AI florist that recommends bouquets from the catalog based on a short description
 - Custom 404, error and loading states
 
-| Shop with filters | AI florist | Cart |
-| --- | --- | --- |
+| Shop with filters                                    | AI florist                                                  | Cart                                    |
+| ---------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------- |
 | ![Shop page with filters](docs/screenshots/shop.jpg) | ![AI florist recommendations](docs/screenshots/florist.jpg) | ![Cart page](docs/screenshots/cart.jpg) |
 
 ## Tech stack
@@ -74,6 +86,8 @@ Built to WCAG 2.2 AA from the start, and checked with VoiceOver and keyboard onl
 - The AI model is called only on the server, from a Server Action, so the API key never reaches the browser
 - A forced tool call makes the model return structured data: bouquet slugs and short reasons
 - The slug is an enum built from the catalog, and every pick is checked against the database again, so even a manipulated prompt can't make it link to a bouquet that doesn't exist
+- Rate limited to 5 requests per 10 minutes per visitor, with a daily cap for the whole site. Counters live in Postgres because serverless instances share no memory, and a single atomic upsert keeps them correct under concurrent requests. IPs are hashed before they are stored.
+- Tests mock the model and check that unknown bouquets are dropped, input is validated, and errors and limits show a friendly message
 
 ### Performance and SEO
 
@@ -106,19 +120,18 @@ Open http://localhost:3000.
 
 ## Scripts
 
-| Command             | Description                        |
-| ------------------- | ---------------------------------- |
-| `npm run dev`       | Start the development server       |
-| `npm run build`     | Build for production               |
-| `npm run test:run`  | Run the tests once                 |
-| `npm run lint`      | Run ESLint (including jsx-a11y)    |
-| `npm run format`    | Format code with Prettier          |
-| `npm run codegen`   | Generate GraphQL resolver types    |
+| Command            | Description                     |
+| ------------------ | ------------------------------- |
+| `npm run dev`      | Start the development server    |
+| `npm run build`    | Build for production            |
+| `npm run test:run` | Run the tests once              |
+| `npm run lint`     | Run ESLint (including jsx-a11y) |
+| `npm run format`   | Format code with Prettier       |
+| `npm run codegen`  | Generate GraphQL resolver types |
 
 ## What's next
 
 - Build your own bouquet: choose the flowers, colors and wrapping yourself
 - Stripe webhook that saves orders to the database
-- Rate limiting for the AI florist
 - Mobile navigation menu
 - Language switcher
