@@ -12,7 +12,7 @@ An accessible flower shop built with Next.js, GraphQL, Stripe and an AI florist 
 
 ## About this project
 
-I'm Anastasiia, and I designed and built Mavka on my own, from the first sketch to deployment. I wanted to show how I work on a real product: accessible by default, secure on the server, and fast in production.
+I'm Anastasiia, a frontend developer focused on accessibility. Mavka is my portfolio project, and it shows how I work on a real product: accessible by default, secure on the server, and fast in production.
 
 - **Accessible:** built to WCAG 2.2 AA and tested with VoiceOver and keyboard only. Lighthouse scores 100 for Accessibility, Best Practices and SEO on every page.
 - **AI that can't go off-script:** the AI florist returns structured data through a forced tool call, and every pick is checked against the database before it reaches the page.
